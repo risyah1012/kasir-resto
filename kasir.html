@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir Restoran </title>
+    <link rel="stylesheet" href="kasir.css">
+</head>
+<body>
+    <div class="container">
+        <h2>🍽️ RESTORAN RISYAH</h2>
+
+        <!-- INPUT MENU -->
+        <div class="card">
+            <label>Pilih Menu:</label>
+            <select id="menu">
+                <option value="Nasi Goreng|15000">Nasi Goreng - Rp15.000</option>
+                <option value="Ayam Geprek|20000">Ayam Geprek - Rp20.000</option>
+                <option value="Mie Ayam|12000">Mie Ayam - Rp12.000</option>
+                <option value="Es Teh|5000">Es Teh - Rp5.000</option>
+                <option value="Kopi|10000">Kopi - Rp10.000</option>
+            </select>
+
+            <div class="quantity-section">
+                <label>Jumlah Porsi:</label>
+                <div class="quantity-controls">
+                    <button type="button" class="quantity-btn" onclick="ubahJumlah(-1)">-</button>
+                    <input type="number" id="jumlah" value="1" min="1" readonly>
+                    <button type="button" class="quantity-btn" onclick="ubahJumlah(1)">+</button>
+                </div>
+            </div>
+
+            <button onclick="tambahKeranjang()">➕ Tambah ke Keranjang</button>
+        </div>
+
+        <!-- KERANJANG -->
+        <div class="card">
+            <h3>🛒 Keranjang</h3>
+            <div id="keranjangKosong" class="keranjang-kosong">Keranjang masih kosong</div>
+            <table id="tabel" class="tabel hide">
+                <thead>
+                    <tr>
+                        <th>Menu</th>
+                        <th>Qty</th>
+                        <th>Harga</th>
+                        <th>Total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="isiKeranjang"></tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" style="text-align: right; font-weight: bold;">Total:</td>
+                        <td id="totalHarga" style="font-weight: bold;">Rp0</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <!-- PEMBAYARAN -->
+        <div class="card">
+            <label>Metode Pembayaran:</label>
+            <select id="metode">
+                <option value="cash">Cash (Tanpa Admin)</option>
+                <option value="qris">QRIS (+Rp1.000)</option>
+                <option value="ewallet">E-Wallet (Rp2.000)</option>
+            </select>
+
+            <button onclick="prosesPembayaran()">💵 Pembayaran</button>
+        </div>
+
+        <!-- STRUK -->
+        <div id="struk" class="struk hide"></div>
+
+        <!-- RESET -->
+        <button id="btnReset" class="btn-reset hide" onclick="resetTransaksi()">🔄 Transaksi Baru</button>
+    </div>
+
+    <script src="kasir.js"></script>
+</body>
+</html>
